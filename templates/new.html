@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Add result{% endblock %}
+{% block body %}
+<h1>Add a new polling unit result</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="stack">
+  <label>Local government
+    <select id="lga" name="lga" required data-value="{{ form.lga }}">
+      <option value="">Select LGA</option>
+      {% for l in lgas %}<option value="{{ l.lga_id }}">{{ l.lga_name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Ward <select id="ward" name="ward" required disabled data-value="{{ form.ward }}"></select></label>
+  <label>Polling unit name <input name="name" maxlength="50" required value="{{ form.name }}"></label>
+  <label>Polling unit number <input name="number" maxlength="50" required value="{{ form.number }}" placeholder="DT1708099"></label>
+  <fieldset>
+    <legend>Party scores</legend>
+    {% for p in parties %}
+    <label>{{ p }} <input type="number" name="score_{{ p }}" min="0" max="1000000" required value="{{ form['score_' ~ p] }}"></label>
+    {% endfor %}
+  </fieldset>
+  <label>Your name <input name="user" maxlength="50" required value="{{ form.user }}"></label>
+  <button>Save result</button>
+</form>
+{% endblock %}

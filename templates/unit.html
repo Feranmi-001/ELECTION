@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Polling unit{% endblock %}
+{% block body %}
+<h1>Polling unit result</h1>
+<form method="get">
+  <label>Local government
+    <select id="lga" required>
+      <option value="">Select LGA</option>
+      {% for l in lgas %}<option value="{{ l.lga_id }}">{{ l.lga_name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Ward <select id="ward" required disabled></select></label>
+  <label>Polling unit <select id="unit" name="unit" required disabled></select></label>
+  <button>Show result</button>
+</form>
+{% if saved %}<p class="ok">Result saved.</p>{% endif %}
+{% if info %}
+  <h2>{{ info.polling_unit_name or "Unnamed unit" }}</h2>
+  <p>{{ info.polling_unit_number or "No number" }}, {{ info.lga_name or "LGA not listed" }}</p>
+  {% if results %}
+  <table>
+    <tr><th>Party</th><th class="num">Score</th><th>Entered by</th><th>Date</th></tr>
+    {% for r in results %}
+    <tr><td>{{ r.party }}</td><td class="num">{{ "{:,}".format(r.score) }}</td>
+        <td>{{ r.entered_by_user }}</td><td>{{ r.date_entered }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p>No result has been entered for this polling unit.</p>{% endif %}
+{% elif unit is not none %}<p>That polling unit was not found.</p>{% endif %}
+{% endblock %}

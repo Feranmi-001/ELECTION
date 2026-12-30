@@ -1,0 +1,14 @@
+body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1c2321; background: #fff; }
+header { background: #14532d; color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+nav a { color: #fff; margin-right: 16px; }
+nav a[aria-current] { font-weight: bold; text-decoration-thickness: 3px; }
+main { max-width: 720px; margin: auto; padding: 20px; overflow-x: auto; }
+label { display: block; margin-bottom: 12px; }
+select, input { display: block; width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+fieldset { margin: 0 0 16px; border: 1px solid #999; }
+button { padding: 9px 18px; font: inherit; background: #14532d; color: #fff; border: 0; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border-bottom: 1px solid #ccc; padding: 8px; text-align: left; }
+.num { text-align: right; }
+.ok { color: #14532d; font-weight: bold; }
+.error { color: #a11; font-weight: bold; }

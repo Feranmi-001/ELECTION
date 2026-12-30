@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}LGA total{% endblock %}
+{% block body %}
+<h1>Local government total</h1>
+<form method="get">
+  <label>Local government
+    <select name="lga" required>
+      <option value="">Select LGA</option>
+      {% for l in lgas %}<option value="{{ l.lga_id }}" {% if l.lga_id == selected %}selected{% endif %}>{{ l.lga_name }}</option>{% endfor %}
+    </select>
+  </label>
+  <button>Show total</button>
+</form>
+{% if rows %}
+<table>
+  <tr><th>Party</th><th class="num">Sum of polling units</th><th class="num">Announced at LGA</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.party }}</td><td class="num">{{ "{:,}".format(r.total|int) }}</td>
+      <td class="num">{{ "{:,}".format(r.announced|int) if r.announced is not none else "Not announced" }}</td></tr>
+  {% endfor %}
+</table>
+{% elif selected is not none %}<p>No polling unit results have been entered for this LGA.</p>{% endif %}
+{% endblock %}
