@@ -88,7 +88,7 @@ def lga_total(request: Request, lga: int | None = None):
                GROUP BY r.party_abbreviation ORDER BY total DESC""",
             l=lga,
         )
-        # This is Used for comparison only. lga_name in this table holds the lga_id.
+        # Used for comparison only. lga_name in this table holds the lga_id.
         announced = query(
             """SELECT party_abbreviation AS party, SUM(party_score) AS total
                FROM announced_lga_results WHERE lga_name = :l
@@ -138,7 +138,7 @@ async def save_result(request: Request):
 
     stamp = {"user": user, "now": datetime.now(), "ip": request.client.host}
 
-    #  the unit and all its scores are saved together or not at all
+    # One transaction: the unit and all its scores are saved together or not at all
     with engine.begin() as conn:
         next_id = conn.execute(
             text("""SELECT COALESCE(MAX(polling_unit_id), 0) + 1 FROM polling_unit
